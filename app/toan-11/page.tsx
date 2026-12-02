@@ -91,9 +91,45 @@ const chaptersHK2: ChapterItem[] = [
   },
 ];
 
+const chaptersChuyenDe: ChapterItem[] = [
+  {
+    name: "Chuyên đề 1. Phép biến hình trong mặt phẳng",
+    lessons: [
+      "Bài 1. Phép biến hình và phép dời hình",
+      "Bài 2. Phép tịnh tiến",
+      "Bài 3. Phép đối xứng trục",
+      "Bài 4. Phép đối xứng tâm",
+      "Bài 5. Phép quay",
+      "Bài 6. Phép vị tự",
+      "Bài 7. Phép đồng dạng",
+    ],
+  },
+  {
+    name: "Chuyên đề 2. Làm quen với một vài khái niệm của lí thuyết đồ thị",
+    lessons: [
+      "Bài 8. Một số khái niệm cơ bản",
+      "Bài 9. Đường đi Euler và đường đi Hamilton",
+      "Bài 10. Bài toán tìm đường đi tối ưu trong một vài trường hợp đơn giản",
+    ],
+  },
+  {
+    name: "Chuyên đề 3. Một số yếu tố vẽ kĩ thuật",
+    lessons: [
+      "Bài 11. Hình chiếu vuông góc và hình chiếu trục đo",
+      "Bài 12. Bản vẽ kĩ thuật",
+    ],
+  },
+];
+
 export default function Toan11Page() {
-  const [semester, setSemester] = useState<"HK1" | "HK2">("HK1");
-  const chapters = semester === "HK1" ? chaptersHK1 : chaptersHK2;
+  const [activeTab, setActiveTab] = useState<"HK1" | "HK2" | "CD">("HK1");
+
+  const chapters =
+    activeTab === "HK1"
+      ? chaptersHK1
+      : activeTab === "HK2"
+      ? chaptersHK2
+      : chaptersChuyenDe;
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
@@ -103,16 +139,16 @@ export default function Toan11Page() {
             Toán 11 – Kết nối tri thức với cuộc sống
           </h1>
           <p className="text-sm text-gray-600">
-            Danh mục chương và bài học theo học kỳ
+            Danh mục chương, bài học và chuyên đề học tập
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setSemester("HK1")}
+            onClick={() => setActiveTab("HK1")}
             className={`rounded px-4 py-2 text-sm font-medium ${
-              semester === "HK1"
+              activeTab === "HK1"
                 ? "bg-blue-600 text-white"
                 : "bg-gray-200 text-gray-800"
             }`}
@@ -121,14 +157,25 @@ export default function Toan11Page() {
           </button>
           <button
             type="button"
-            onClick={() => setSemester("HK2")}
+            onClick={() => setActiveTab("HK2")}
             className={`rounded px-4 py-2 text-sm font-medium ${
-              semester === "HK2"
+              activeTab === "HK2"
                 ? "bg-blue-600 text-white"
                 : "bg-gray-200 text-gray-800"
             }`}
           >
             Học kỳ II
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("CD")}
+            className={`rounded px-4 py-2 text-sm font-medium ${
+              activeTab === "CD"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-800"
+            }`}
+          >
+            Chuyên đề
           </button>
         </div>
       </div>
