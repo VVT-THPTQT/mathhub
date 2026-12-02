@@ -1,16 +1,49 @@
 
 const grades = [
-  { name: "TOÁN 10", icon: "📘", desc: "Kiến thức nền tảng và bài tập theo chương." },
-  { name: "TOÁN 11", icon: "📗", desc: "Lý thuyết, chuyên đề và bài tập nâng cao." },
-  { name: "TOÁN 12", icon: "📕", desc: "Ôn tập kiến thức và luyện thi tốt nghiệp THPT." },
+  {
+    icon: "📘",
+    name: "TOÁN 10",
+    desc: "Kiến thức nền tảng và bài tập theo chương.",
+    href: "/toan-10",
+  },
+  {
+    icon: "📗",
+    name: "TOÁN 11",
+    desc: "Lý thuyết, chuyên đề và bài tập nâng cao.",
+    href: "#tailieu",
+  },
+  {
+    icon: "📕",
+    name: "TOÁN 12",
+    desc: "Ôn tập kiến thức và luyện thi tốt nghiệp THPT.",
+    href: "#tailieu",
+  },
 ];
 
+
 const features = [
-  { icon: "📝", name: "Kho đề thi", desc: "Đề kiểm tra, giữa kỳ, cuối kỳ và đáp án." },
-  { icon: "📚", name: "Thư viện tài liệu", desc: "Bài giảng, phiếu học tập và chuyên đề." },
-  { icon: "🎯", name: "Luyện tập trực tuyến", desc: "Trắc nghiệm, đúng sai và trả lời ngắn." },
-  { icon: "🧮", name: "Công cụ Toán học", desc: "Các tiện ích hỗ trợ học tập và giảng dạy." },
+  {
+    icon: "📝",
+    name: "Kho đề thi",
+    desc: "Đề kiểm tra, giữa kỳ, cuối kỳ và đáp án.",
+  },
+  {
+    icon: "📚",
+    name: "Thư viện tài liệu",
+    desc: "Bài giảng, phiếu học tập và chuyên đề.",
+  },
+  {
+    icon: "🎯",
+    name: "Luyện tập trực tuyến",
+    desc: "Trắc nghiệm, đúng sai và trả lời ngắn.",
+  },
+  {
+    icon: "🧮",
+    name: "Công cụ Toán học",
+    desc: "Các tiện ích hỗ trợ học tập và giảng dạy.",
+  },
 ];
+
 
 export default function Home() {
   return (
@@ -24,11 +57,11 @@ export default function Home() {
             </span>
           </a>
           <nav className="flex flex-wrap gap-5 text-sm font-semibold">
-            <a href="#" className="text-blue-700">Trang chủ</a>
-            <a href="#kienthuc">Kiến thức</a>
-            <a href="#tailieu">Tài liệu</a>
-            <a href="#luyentap">Luyện tập</a>
-          </nav>
+  <a href="#" className="text-blue-700">Trang chủ</a>
+  <a href="#kienthuc">Kiến thức</a>
+  <a href="#tailieu">Tài liệu</a>
+  <a href="#luyentap">Luyện tập</a>
+</nav>
         </div>
       </header>
 
@@ -58,6 +91,7 @@ export default function Home() {
         </div>
       </section>
 
+
       <section id="kienthuc" className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10 text-center">
           <p className="font-bold tracking-widest text-blue-700">CHƯƠNG TRÌNH THPT</p>
@@ -70,7 +104,7 @@ export default function Home() {
               <div className="text-5xl">{grade.icon}</div>
               <h3 className="mt-5 text-2xl font-black text-blue-800">{grade.name}</h3>
               <p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">{grade.desc}</p>
-              <a href="#tailieu" className="mt-6 inline-block rounded-lg bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">
+             <a href={grade.href} className="mt-6 inline-block rounded-lg bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">
                 Xem nội dung →
               </a>
             </article>
@@ -84,34 +118,46 @@ export default function Home() {
             <p className="font-bold tracking-widest text-blue-700">TÀI NGUYÊN HỌC TẬP</p>
             <h2 className="mt-3 text-3xl font-black">Khám phá MathHub</h2>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature) => (
-              <article key={feature.name} className="rounded-2xl border p-6 hover:border-blue-400 hover:shadow-md">
-                <div className="text-4xl">{feature.icon}</div>
-                <h3 className="mt-4 text-lg font-bold">{feature.name}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-500">{feature.desc}</p>
-              </article>
-            ))}
-          </div>
+                    
+<div id="tailieu" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  {features.map((feature) => (
+    <article
+      key={feature.name}
+      className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl"
+    >
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-4xl transition group-hover:scale-110">
+        {feature.icon}
+      </div>
+
+      <h3 className="mt-5 text-lg font-extrabold text-blue-800">
+        {feature.name}
+      </h3>
+
+      <p className="mt-3 text-sm leading-6 text-slate-500">
+        {feature.desc}
+      </p>
+
+      <div className="mt-5 text-sm font-bold text-blue-700">
+        Khám phá ngay →
+      </div>
+    </article>
+  ))}
+</div>
         </div>
       </section>
 
       <section id="luyentap" className="bg-blue-50 px-6 py-16 text-center">
         <div className="mx-auto max-w-3xl">
           <div className="text-5xl">🎯</div>
-          <h2 className="mt-5 text-3xl font-black">Luyện tập để tiến bộ mỗi ngày</h2>
+          <h2 className="mt-5 text-3xl font-black">
+            Luyện tập để tiến bộ mỗi ngày
+          </h2>
           <p className="mt-4 leading-7 text-slate-600">
             Cùng MathHub rèn luyện tư duy, củng cố kiến thức
             và chuẩn bị tốt cho các kỳ kiểm tra.
           </p>
         </div>
       </section>
-
-      <footer className="bg-slate-950 px-6 py-10 text-center text-slate-400">
-        <h2 className="text-2xl font-black text-white">∑ MathHub</h2>
-        <p className="mt-3">Thư viện Toán học trực tuyến</p>
-        <p className="mt-5 text-xs">© 2026 MathHub. All rights reserved.</p>
-      </footer>
-    </main>
+       </main>
   );
 }
