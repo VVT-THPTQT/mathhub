@@ -1,4 +1,14 @@
-const chaptersHK1 = [
+cat << 'EOF' > app/toan-10/page.tsx
+"use client";
+
+import React, { useState } from "react";
+
+interface ChapterItem {
+  name: string;
+  lessons: string[];
+}
+
+const chaptersHK1: ChapterItem[] = [
   {
     name: "Chương I. Mệnh đề và tập hợp",
     lessons: [
@@ -40,7 +50,7 @@ const chaptersHK1 = [
   },
 ];
 
-const chaptersHK2 = [
+const chaptersHK2: ChapterItem[] = [
   {
     name: "Chương VI. Hàm số, đồ thị và ứng dụng",
     lessons: [
@@ -75,3 +85,65 @@ const chaptersHK2 = [
     ],
   },
 ];
+
+export default function Toan10Page() {
+  const [semester, setSemester] = useState<"HK1" | "HK2">("HK1");
+  const chapters = semester === "HK1" ? chaptersHK1 : chaptersHK2;
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">
+            Toán 10 – Kết nối tri thức với cuộc sống
+          </h1>
+          <p className="text-sm text-gray-600">
+            Danh mục chương và bài học theo học kỳ
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setSemester("HK1")}
+            className={`rounded px-4 py-2 text-sm font-medium ${
+              semester === "HK1"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-800"
+            }`}
+          >
+            Học kỳ I
+          </button>
+          <button
+            type="button"
+            onClick={() => setSemester("HK2")}
+            className={`rounded px-4 py-2 text-sm font-medium ${
+              semester === "HK2"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-800"
+            }`}
+          >
+            Học kỳ II
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        {chapters.map((chapter) => (
+          <section
+            key={chapter.name}
+            className="rounded-lg border p-4 shadow-sm"
+          >
+            <h2 className="mb-2 text-lg font-semibold">{chapter.name}</h2>
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {chapter.lessons.map((lesson) => (
+                <li key={lesson}>{lesson}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
+  );
+}
+EOF

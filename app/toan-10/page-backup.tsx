@@ -1,168 +1,149 @@
+cat << 'EOF' > app/toan-10/page.tsx
+"use client";
 
-const chaptersHK1 = [
+import React, { useState } from "react";
+
+interface ChapterItem {
+  name: string;
+  lessons: string[];
+}
+
+const chaptersHK1: ChapterItem[] = [
   {
     name: "Chương I. Mệnh đề và tập hợp",
-    lessons: ["Mệnh đề toán học", "Tập hợp", "Các phép toán trên tập hợp"],
+    lessons: [
+      "Bài 1. Mệnh đề",
+      "Bài 2. Tập hợp và các phép toán trên tập hợp",
+    ],
   },
   {
     name: "Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
     lessons: [
-      "Bất phương trình bậc nhất hai ẩn",
-      "Hệ bất phương trình bậc nhất hai ẩn",
+      "Bài 3. Bất phương trình bậc nhất hai ẩn",
+      "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
     ],
   },
   {
     name: "Chương III. Hệ thức lượng trong tam giác",
     lessons: [
-      "Giá trị lượng giác của góc từ 0° đến 180°",
-      "Định lí côsin và định lí sin",
-      "Giải tam giác và ứng dụng thực tế",
+      "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+      "Bài 6. Hệ thức lượng trong tam giác",
     ],
   },
   {
     name: "Chương IV. Vectơ",
     lessons: [
-      "Vectơ",
-      "Tổng và hiệu của hai vectơ",
-      "Tích của một số với một vectơ",
-      "Tích vô hướng của hai vectơ",
+      "Bài 7. Các khái niệm mở đầu",
+      "Bài 8. Tổng và hiệu của hai vectơ",
+      "Bài 9. Tích của một vectơ với một số",
+      "Bài 10. Vectơ trong mặt phẳng tọa độ",
+      "Bài 11. Tích vô hướng của hai vectơ",
     ],
   },
   {
     name: "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
     lessons: [
-      "Số gần đúng và sai số",
-      "Các số đặc trưng đo xu thế trung tâm",
-      "Các số đặc trưng đo độ phân tán",
+      "Bài 12. Số gần đúng và sai số",
+      "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+      "Bài 14. Các số đặc trưng đo độ phân tán",
     ],
   },
 ];
 
-const chaptersHK2 = [
+const chaptersHK2: ChapterItem[] = [
   {
     name: "Chương VI. Hàm số, đồ thị và ứng dụng",
     lessons: [
-      "Hàm số và đồ thị",
-      "Hàm số bậc hai",
-      "Dấu của tam thức bậc hai",
-      "Phương trình quy về phương trình bậc hai",
+      "Bài 15. Hàm số",
+      "Bài 16. Hàm số bậc hai",
+      "Bài 17. Dấu của tam thức bậc hai",
+      "Bài 18. Phương trình quy về phương trình bậc hai",
     ],
   },
   {
     name: "Chương VII. Phương pháp tọa độ trong mặt phẳng",
     lessons: [
-      "Tọa độ của vectơ",
-      "Đường thẳng trong mặt phẳng tọa độ",
-      "Đường tròn trong mặt phẳng tọa độ",
-      "Ba đường conic",
+      "Bài 19. Phương trình đường thẳng",
+      "Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "Bài 21. Đường tròn trong mặt phẳng tọa độ",
+      "Bài 22. Ba đường conic",
     ],
   },
   {
     name: "Chương VIII. Đại số tổ hợp",
     lessons: [
-      "Quy tắc cộng và quy tắc nhân",
-      "Hoán vị, chỉnh hợp và tổ hợp",
-      "Nhị thức Newton",
+      "Bài 23. Quy tắc đếm",
+      "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+      "Bài 25. Nhị thức Newton",
     ],
   },
   {
     name: "Chương IX. Tính xác suất theo định nghĩa cổ điển",
     lessons: [
-      "Không gian mẫu và biến cố",
-      "Xác suất của biến cố",
+      "Bài 26. Biến cố và định nghĩa cổ điển của xác suất",
+      "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển",
     ],
   },
 ];
 
-function Semester({
-  title,
-  chapters,
-}: {
-  title: string;
-  chapters: { name: string; lessons: string[] }[];
-}) {
+export default function Toan10Page() {
+  const [semester, setSemester] = useState<"HK1" | "HK2">("HK1");
+  const chapters = semester === "HK1" ? chaptersHK1 : chaptersHK2;
+
   return (
-    <section className="mt-10">
-      <h2 className="mb-5 text-2xl font-black text-blue-800">{title}</h2>
+    <main className="mx-auto max-w-4xl px-4 py-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">
+            Toán 10 – Kết nối tri thức với cuộc sống
+          </h1>
+          <p className="text-sm text-gray-600">
+            Danh mục chương và bài học theo học kỳ
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setSemester("HK1")}
+            className={`rounded px-4 py-2 text-sm font-medium ${
+              semester === "HK1"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-800"
+            }`}
+          >
+            Học kỳ I
+          </button>
+          <button
+            type="button"
+            onClick={() => setSemester("HK2")}
+            className={`rounded px-4 py-2 text-sm font-medium ${
+              semester === "HK2"
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 text-gray-800"
+            }`}
+          >
+            Học kỳ II
+          </button>
+        </div>
+      </div>
 
       <div className="space-y-4">
-        {chapters.map((chapter, index) => (
-          <article
+        {chapters.map((chapter) => (
+          <section
             key={chapter.name}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="rounded-lg border p-4 shadow-sm"
           >
-            <h3 className="text-lg font-bold text-slate-800">
-              {chapter.name}
-            </h3>
-
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {chapter.lessons.map((lesson, lessonIndex) => (
-                <div
-                  key={lesson}
-                  className="flex items-center gap-3 rounded-xl bg-blue-50 p-3 text-sm text-slate-700"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">
-                    {lessonIndex + 1}
-                  </span>
-                  {lesson}
-                </div>
+            <h2 className="mb-2 text-lg font-semibold">{chapter.name}</h2>
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {chapter.lessons.map((lesson) => (
+                <li key={lesson}>{lesson}</li>
               ))}
-            </div>
-          </article>
+            </ul>
+          </section>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export default function Toan10Page() {
-  return (
-    <main className="min-h-screen bg-slate-50">
-      <header className="bg-gradient-to-r from-blue-900 to-blue-600 px-6 py-16 text-center text-white">
-        <a href="/" className="text-sm font-semibold text-blue-100 hover:text-white">
-          ← Trở về trang chủ MathHub
-        </a>
-
-        <div className="mt-7 text-6xl">📘</div>
-
-        <h1 className="mt-5 text-4xl font-black">
-          TOÁN HỌC LỚP 10
-        </h1>
-
-        <p className="mx-auto mt-4 max-w-2xl leading-7 text-blue-100">
-          Hệ thống kiến thức, bài tập và tài liệu học tập
-          theo sách Kết nối tri thức với cuộc sống.
-        </p>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-black text-blue-800">
-            📚 Chương trình Toán 10
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            Khám phá nội dung học tập theo từng học kỳ và từng chương.
-          </p>
-        </div>
-
-        <Semester title="HỌC KỲ I" chapters={chaptersHK1} />
-        <Semester title="HỌC KỲ II" chapters={chaptersHK2} />
-
-        <div className="mt-12 rounded-2xl bg-blue-900 p-8 text-center text-white">
-          <h2 className="text-2xl font-black">
-            Học tập chủ động – Tiến bộ mỗi ngày
-          </h2>
-          <p className="mt-3 text-blue-100">
-            MathHub đồng hành cùng bạn chinh phục môn Toán.
-          </p>
-          <a
-            href="/"
-            className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-blue-800 hover:bg-blue-50"
-          >
-            Về trang chủ
-          </a>
-        </div>
       </div>
     </main>
   );
 }
+EOF
