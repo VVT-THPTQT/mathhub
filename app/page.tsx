@@ -10,13 +10,13 @@ const grades = [
     icon: "📗",
     name: "TOÁN 11",
     desc: "Lý thuyết, chuyên đề và bài tập nâng cao.",
-    href: "#tailieu",
+    href: "/toan-11",
   },
   {
     icon: "📕",
     name: "TOÁN 12",
     desc: "Ôn tập kiến thức và luyện thi tốt nghiệp THPT.",
-    href: "#tailieu",
+    href: "/toan-12",
   },
 ];
 
