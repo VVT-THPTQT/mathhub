@@ -283,31 +283,31 @@ const chaptersChuyenDe: ChapterItem[] = [
         title: "Bài 3. Phép đối xứng trục",
         summary:
           "Định nghĩa phép đối xứng trục qua đường thẳng d, trục đối xứng của hình và tính chất.",
-        driveUrl: "",
+        driveUrl: "https://drive.google.com/file/d/1wmvYnxUxhog-bcXEKcCNb_wALVh2TAvY/view?usp=drive_link",
       },
       {
-        title: "Bài 4. Phép đối xứng tâm",
+        title: "Bài 4. Phép quay - Phép đối xứng tâm",
         summary:
-          "Định nghĩa phép đối xứng tâm qua điểm I, tâm đối xứng của hình và tính chất.",
-        driveUrl: "",
+          "Định nghĩa phép quay tâm O góc quay φ và các tính chất bảo toàn khoảng cách, góc.Định nghĩa phép đối xứng tâm qua điểm I, tâm đối xứng của hình và tính chất.",
+        driveUrl: "https://drive.google.com/file/d/1VEhcer2soSVjHFtv5wIwDJ4FEmvIuV0S/view?usp=drive_link",
       },
       {
-        title: "Bài 5. Phép quay",
+        title: "Bài 5. Phép dời hình",
         summary:
-          "Định nghĩa phép quay tâm O góc quay φ và các tính chất bảo toàn khoảng cách, góc.",
-        driveUrl: "",
+          "Định nghĩa phép dời hình",
+        driveUrl: "https://drive.google.com/file/d/1veKD9wiey0RNKDrwpAV3hmO9nKCc0KFu/view?usp=drive_link",
       },
       {
         title: "Bài 6. Phép vị tự",
         summary:
           "Định nghĩa phép vị tự tâm O tỉ số k (k ≠ 0) và tính chất biến đoạn thẳng thành đoạn thẳng có độ dài |k| lần.",
-        driveUrl: "",
+        driveUrl: "https://drive.google.com/file/d/1pJAYtCdiUTyJFxpG4KZmgx4ssytwWtQZ/view?usp=drive_link",
       },
       {
         title: "Bài 7. Phép đồng dạng",
         summary:
           "Khái niệm phép đồng dạng tỉ số k và hai hình đồng dạng trong mặt phẳng.",
-        driveUrl: "",
+        driveUrl: "https://drive.google.com/file/d/1SBfWYUfB7bGVY3Bo04247NlzW3aJ9Deg/view?usp=drive_link",
       },
     ],
   },
